@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحليل المكالمات اليومية</title>
+<style>
+:root{--bg:#0b1120;--panel:#131e30;--panel2:#17243a;--line:#263449;--muted:#94a3b8;--text:#f8fafc;--cyan:#38bdf8;--purple:#a78bfa;--green:#34d399;--red:#fb7185}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top right,#14243b 0%,var(--bg) 48%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh;padding:28px}
+.wrap{max-width:1180px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px}
+.eyebrow{font-size:12px;color:var(--cyan);letter-spacing:2px;font-weight:bold}
+h1{font-size:clamp(24px,4vw,36px);margin:8px 0}
+.sub{color:var(--muted);font-size:14px}
+.pill{border:1px solid #245c58;color:#6ee7b7;background:#10312f;padding:9px 13px;border-radius:999px;font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card,.panel{background:linear-gradient(145deg,#17243a,#111b2c);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 30px #0002}
+.card{padding:20px;min-height:132px}
+.card-label{font-size:13px;color:var(--muted)}
+.metric{font-size:clamp(28px,3vw,38px);font-weight:800;direction:ltr;text-align:right;margin:14px 0 5px;letter-spacing:.3px}
+.card-note{font-size:12px;color:#71839d}
+.cyan{color:var(--cyan)}.purple{color:var(--purple)}.green{color:var(--green)}.red{color:var(--red)}
+.main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.9fr);gap:18px}
+.panel{padding:22px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+h2{font-size:18px;margin:0}
+.hint{font-size:12px;color:var(--muted);margin-top:7px}
+.chart{height:330px;display:flex;align-items:stretch;gap:clamp(8px,2vw,20px);padding:28px 8px 0;border-bottom:1px solid var(--line);position:relative}
+.chart:before,.chart:after{content:"";position:absolute;left:0;right:0;border-top:1px dashed #2a3a51;pointer-events:none}
+.chart:before{top:25%}.chart:after{top:55%}
+.bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;min-width:0;z-index:1}
+.bar-value{font-size:12px;color:#dbeafe;font-weight:bold;direction:ltr}
+.bar{width:min(58px,78%);height:var(--h);min-height:4px;border-radius:10px 10px 3px 3px;background:linear-gradient(180deg,#67d5ff,#238acb);box-shadow:0 0 22px #38bdf833;transition:height .35s ease}
+.bar-col:first-child .bar{background:linear-gradient(180deg,#6ee7b7,#0f9f78)}
+.day{font-size:12px;color:#aab8ca;white-space:nowrap}
+.sort{background:#0e1929;border:1px solid #34445c;color:var(--text);padding:8px 12px;border-radius:10px;font:inherit;font-size:12px;cursor:pointer}
+.ranking{display:flex;flex-direction:column;gap:17px;margin-top:20px}
+.rank-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.rank-name{font-size:14px}.rank-number{font-size:16px;font-weight:bold;direction:ltr}
+.track{height:9px;background:#26364d;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#238acb,#38bdf8)}
+.fill.best{background:linear-gradient(90deg,#0f9f78,#6ee7b7)}
+.fill.low{background:linear-gradient(90deg,#be4564,#fb7185)}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.insight{background:#111d2e;border:1px solid var(--line);padding:16px;border-radius:14px;font-size:13px;line-height:1.8;color:#d3deeb}
+.insight strong{display:block;margin-bottom:5px;color:var(--text)}
+footer{text-align:center;color:#64748b;font-size:11px;margin:20px 0 4px}
+@media(max-width:850px){body{padding:18px}.grid{grid-template-columns:repeat(2,1fr)}.main{grid-template-columns:1fr}.insights{grid-template-columns:1fr}}
+@media(max-width:460px){body{padding:12px}.card{padding:15px}.panel{padding:16px}.chart{height:280px;gap:6px}.day{font-size:10px}.bar-value{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><div class="eyebrow">CALLS ANALYTICS</div><h1>لوحة تحليل المكالمات</h1><div class="sub">ملخص الأداء اليومي ومقارنة عدد المكالمات</div></div>
+  <div class="pill">● تقرير البيانات</div>
+</header>
+<section class="grid">
+  <article class="card"><div class="card-label">إجمالي المكالمات</div><div class="metric cyan">9,140</div><div class="card-note">خلال 6 أيام</div></article>
+  <article class="card"><div class="card-label">متوسط المكالمات اليومي</div><div class="metric purple">1,523</div><div class="card-note">مكالمة في اليوم تقريباً</div></article>
+  <article class="card"><div class="card-label">أعلى يوم</div><div class="metric green">1,933</div><div class="card-note">الجمعة</div></article>
+  <article class="card"><div class="card-label">أقل يوم</div><div class="metric red">1,328</div><div class="card-note">الثلاثاء</div></article>
+</section>
+<section class="main">
+  <article class="panel">
+    <div class="panel-head"><h2>المكالمات حسب اليوم</h2><span class="sub">عدد المكالمات</span></div>
+    <div class="hint">مقارنة مرئية لإجمالي المكالمات اليومية</div>
+    <div class="chart" id="chart" aria-label="رسم بياني للمكالمات اليومية"></div>
+  </article>
+  <article class="panel">
+    <div class="panel-head"><h2>ترتيب الأيام</h2>
+      <select class="sort" id="sort" aria-label="ترتيب الأيام"><option value="desc">الأعلى أولاً</option><option value="asc">الأقل أولاً</option></select>
+    </div>
+    <div class="hint">يمكن تغيير الترتيب من القائمة</div>
+    <div class="ranking" id="ranking"></div>
+  </article>
+</section>
+<section class="insights">
+  <div class="insight"><strong class="green">▲ أفضل أداء</strong>الجمعة سجل أعلى عدد مكالمات بإجمالي 1,933 مكالمة.</div>
+  <div class="insight"><strong class="red">▼ يحتاج متابعة</strong>الثلاثاء سجل أقل عدد مكالمات بإجمالي 1,328 مكالمة.</div>
+  <div class="insight"><strong class="cyan">◎ توصية</strong>مراجعة أسباب انخفاض الأداء يوم الثلاثاء والعمل على رفعه إلى متوسط 1,523 مكالمة.</div>
+</section>
+<footer>المصدر: الجدول المرفق • البيانات تشمل الجمعة إلى الأربعاء</footer>
+</div>
+<script>
+const data=[{day:"الجمعة",calls:1933},{day:"السبت",calls:1547},{day:"الأحد",calls:1367},{day:"الإثنين",calls:1470},{day:"الثلاثاء",calls:1328},{day:"الأربعاء",calls:1495}];
+const fmt=n=>n.toLocaleString('en-US');
+const chart=document.getElementById('chart');
+data.forEach((d,i)=>{
+  const col=document.createElement('div');col.className='bar-col';
+  const value=document.createElement('div');value.className='bar-value';value.textContent=fmt(d.calls);
+  const bar=document.createElement('div');bar.className='bar';bar.style.setProperty('--h',(d.calls/2100*100)+'%');bar.title=d.day+': '+fmt(d.calls);
+  const day=document.createElement('div');day.className='day';day.textContent=d.day;
+  col.append(value,bar,day);chart.appendChild(col);
+});
+function renderRanking(order){
+  const list=[...data].sort((a,b)=>order==='desc'?b.calls-a.calls:a.calls-b.calls);
+  const root=document.getElementById('ranking');root.replaceChildren();
+  list.forEach((d,i)=>{
+    const item=document.createElement('div');
+    const top=document.createElement('div');top.className='rank-top';
+    const name=document.createElement('span');name.className='rank-name';name.textContent=(i+1)+'. '+d.day;
+    const number=document.createElement('span');number.className='rank-number';number.textContent=fmt(d.calls);
+    top.append(name,number);
+    const track=document.createElement('div');track.className='track';
+    const fill=document.createElement('div');fill.className='fill'+(i===0?(order==='desc'?' best':' low'):'');fill.style.setProperty('--w',(d.calls/1933*100)+'%');
+    track.appendChild(fill);item.append(top,track);root.appendChild(item);
+  });
+}
+document.getElementById('sort').addEventListener('change',e=>renderRanking(e.target.value));
+renderRanking('desc');
+</script>
+</body>
+</html>
